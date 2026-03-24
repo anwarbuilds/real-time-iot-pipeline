@@ -1,0 +1,28 @@
+topics:
+  raw_telemetry:
+    name: "iot.telemetry.raw"
+    partitions: 6
+    replication_factor: 1
+    config:
+      retention.ms: 86400000      # 24 hours
+      cleanup.policy: delete
+      compression.type: lz4
+      max.message.bytes: 1048576  # 1MB
+
+  aggregated:
+    name: "iot.telemetry.aggregated"
+    partitions: 3
+    replication_factor: 1
+    config:
+      retention.ms: 604800000     # 7 days
+      cleanup.policy: compact
+
+consumer:
+  group_id: "telemetry-processor"
+  auto_offset_reset: earliest
+  max_poll_records: 500
+
+producer:
+  compression_type: lz4
+  linger_ms: 50
+  batch_size: 65536

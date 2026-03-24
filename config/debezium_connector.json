@@ -1,0 +1,20 @@
+{
+  "name": "mongodb-telemetry-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.mongodb.MongoDbConnector",
+    "mongodb.connection.string": "mongodb://mongodb:27017/?replicaSet=rs0",
+    "topic.prefix": "cdc",
+    "collection.include.list": "iot_telemetry.telemetry_raw",
+    "capture.mode": "change_streams_update_full",
+    "signal.data.collection": "iot_telemetry.debezium_signals",
+    "snapshot.mode": "no_data",
+    "tombstones.on.delete": false,
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": false,
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": false,
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewDocumentState",
+    "transforms.unwrap.drop.tombstones": true
+  }
+}
